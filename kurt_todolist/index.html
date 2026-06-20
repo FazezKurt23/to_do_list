@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowList Productivity</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-bubble">FL</div>
+          <div>
+            <h1>FlowList</h1>
+            <span>Daily focus dashboard</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <label class="search-box" aria-label="Search tasks">
+            <span>🔎</span>
+            <input id="searchInput" type="search" placeholder="Search tasks..." />
+          </label>
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+        </div>
+      </header>
+
+      <main class="dashboard-layout">
+        <section class="dashboard-panel">
+          <div class="stats-grid">
+            <article class="stat-card card">
+              <span>Total Tasks</span>
+              <strong id="totalTasks">0</strong>
+            </article>
+            <article class="stat-card card">
+              <span>Completed</span>
+              <strong id="completedTasks">0</strong>
+            </article>
+            <article class="stat-card card">
+              <span>Pending</span>
+              <strong id="pendingTasks">0</strong>
+            </article>
+            <article class="stat-card card">
+              <span>Overdue</span>
+              <strong id="overdueTasks">0</strong>
+            </article>
+          </div>
+
+          <section class="progress-card card">
+            <h3>Completion Progress</h3>
+            <div class="progress-bar-track">
+              <div id="progressFill" class="progress-bar-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progressLabel">0 of 0 completed</span>
+              <span id="completionPercent">0%</span>
+            </div>
+          </section>
+
+          <section class="summary-card card">
+            <h3>Daily Overview</h3>
+            <div class="summary-wrap">
+              <div id="progressRing" class="progress-ring">
+                <strong id="completionPercentRing">0%</strong>
+              </div>
+              <div class="summary-text">
+                <p id="productivitySummary">Add your first task to start tracking progress.</p>
+                <p><strong id="streakCount">0</strong> day streak</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="quote-card card">
+            <h3>Motivation</h3>
+            <blockquote id="quoteText">Stay focused and keep moving forward.</blockquote>
+            <div id="badgeContainer" class="badges"></div>
+          </section>
+        </section>
+
+        <section class="task-panel card">
+          <div class="form-card">
+            <h3>Add a Task</h3>
+            <form id="taskForm">
+              <div class="field-group">
+                <label for="taskTitle">Task Title</label>
+                <input id="taskTitle" name="taskTitle" type="text" placeholder="What needs to be done?" />
+              </div>
+              <div class="field-group">
+                <label for="taskDescription">Description</label>
+                <textarea id="taskDescription" name="taskDescription" placeholder="Add details about this task"></textarea>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="taskPriority">Priority</label>
+                  <select id="taskPriority" name="taskPriority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="taskDueDate">Due Date</label>
+                  <input id="taskDueDate" name="taskDueDate" type="date" />
+                </div>
+                <div class="field-group">
+                  <label>&nbsp;</label>
+                  <div class="form-actions">
+                    <button id="cancelEditButton" class="secondary-btn" type="button" hidden>Cancel</button>
+                    <button id="submitButton" class="primary-btn" type="submit">Add Task</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="task-toolbar">
+            <div class="filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="active">Active</button>
+              <button class="filter-btn" data-filter="completed">Completed</button>
+              <button class="filter-btn" data-filter="high">High Priority</button>
+            </div>
+            <div class="filters">
+              <select id="sortSelect" class="sort-btn active" aria-label="Sort tasks">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="priority">Priority</option>
+                <option value="due">Due Date</option>
+              </select>
+              <button id="clearCompletedButton" class="secondary-btn">Clear Completed</button>
+              <button id="deleteSelectedButton" class="secondary-btn">Delete Selected</button>
+            </div>
+          </div>
+
+          <ul id="taskList" class="task-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
